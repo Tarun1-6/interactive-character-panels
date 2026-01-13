@@ -9,11 +9,25 @@ html, body {
   width: 100%;
 }
 
+:root {
+  --x: 50%;
+  --y: 50%;
+}
+
 main {
   height: 100%;
   width: 100%;
   display: flex;
   gap: 20px;
+  position: relative;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(200px at var(--x) var(--y), transparent, rgba(0, 0, 0, 0.953));
 }
 main section {
   height: 100%;
@@ -23,6 +37,8 @@ main section {
   background-position: center;
   transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
   cursor: pointer;
+  position: relative;
+  z-index: 1;
 }
 main section:nth-child(1) {
   background-image: url("https://i.pinimg.com/1200x/6f/66/30/6f66309d4fb6946f515ab8a2c55733c5.jpg");
